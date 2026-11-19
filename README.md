@@ -2,7 +2,7 @@
 
 Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artificial e Ciência de Dados · UBI · 3.º ano, 1.º semestre
 
-**Grupo:** Bruno Vicente (55300) e Rafael Antunes (55336)
+**Grupo:** Bruno Vicente (55300) , Rafael Antunes (55336) e Lucas Galveias (55053)  
 **Seed do grupo:** `110636` (soma dos números de aluno)
 **Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos
 
