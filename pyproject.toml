@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lusoenergia"
+version = "0.1.0"
+description = "Projeto Final de Análise de Dados (UBI) - análise de consumo elétrico LusoEnergia"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

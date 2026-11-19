@@ -1,0 +1,18 @@
+# Dependências diretas do projeto (sem versões).
+# O requirements.txt com versões fixas gera-se a partir do ambiente que
+# realmente correu o projeto - ver README, secção "Fixar versões".
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn
+plotly
+streamlit
+river
+holidays
+umap-learn
+ipykernel
+nbconvert
+nbclient
+pytest
