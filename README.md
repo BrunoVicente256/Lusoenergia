@@ -8,7 +8,7 @@ Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artifici
 |------|--------------|
 | Bruno Vicente | 55300 |
 | Rafael Antunes | 55336 |
-| *(acrescentar elemento em falta)* | *(n.º)* |
+| Lucas Galveias    | (55053) |
 
 **Seed do grupo:** `110636` — soma dos números de aluno de **todos** os elementos. *(Se entrou mais alguém no cálculo, atualizar aqui, em `src/lusoenergia/config.py`, em `tests/test_config.py` e no cabeçalho do notebook.)*
 **Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos.
