@@ -2,54 +2,57 @@
 
 Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artificial e Ciência de Dados · UBI · 3.º ano, 1.º semestre
 
-**Grupo:** Bruno Vicente (55300) , Rafael Antunes (55336) e Lucas Galveias (55053)  
-**Seed do grupo:** `110636` (soma dos números de aluno)
-**Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos
+## Grupo
+
+| Nome | N.º de aluno |
+|------|--------------|
+| Bruno Vicente | 55300 |
+| Rafael Antunes | 55336 |
+| *(acrescentar elemento em falta)* | *(n.º)* |
+
+**Seed do grupo:** `110636` — soma dos números de aluno de **todos** os elementos. *(Se entrou mais alguém no cálculo, atualizar aqui, em `src/lusoenergia/config.py`, em `tests/test_config.py` e no cabeçalho do notebook.)*
+**Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos.
 
 ## Resumo
 
-Pipeline completo sobre o dataset *Individual Household Electric Power Consumption* (UCI): tipagem e qualidade dos dados, compreensão dos padrões de consumo (visualização e PCA/t-SNE), previsão do consumo do dia seguinte com seleção de variáveis sem fuga temporal, e monitorização do fluxo em tempo real (Welford, EWMA, ADWIN). Inclui relatório executivo e dashboard interativo.
+Pipeline completo sobre o dataset *Individual Household Electric Power Consumption* (UCI): tipagem e qualidade dos dados, compreensão dos padrões de consumo (visualização e PCA/t-SNE), previsão do consumo do dia seguinte com seleção de variáveis sem fuga temporal, e monitorização do fluxo em tempo real (Welford, EWMA, ADWIN). Inclui relatório executivo, pergunta livre e dashboard interativo.
 
-> **Estado atual:** Partes I e II concluídas · Partes III–V, pergunta livre e dashboard em curso.
-> *(Atualizar esta linha a cada checkpoint.)*
+> **Estado atual:** Partes I e II concluídas · Parte III–V, pergunta livre e dashboard em curso.
+> *(Atualizar a cada checkpoint.)*
 
 ## Estrutura
 
 ```
 .
+├── projeto_lusoenergia.ipynb   # notebook principal (toda a análise e narrativa)
 ├── README.md
-├── requirements.txt        # versões fixas (gerado - ver "Fixar versões")
-├── requirements.in         # dependências diretas, sem versões
-├── pyproject.toml          # torna `lusoenergia` importável nos notebooks
+├── requirements.txt            # versões fixas (ver "Fixar versões")
+├── requirements.in             # dependências diretas, sem versões
+├── pyproject.toml              # torna `lusoenergia` importável no notebook
+├── .gitignore
 ├── data/
-│   ├── raw/                # bruto INTOCADO (não versionado; ver data/raw/README.md)
-│   ├── interim/            # intermédios regeneráveis
-│   └── processed/          # tabelas finais regeneráveis
-├── notebooks/              # 01_… a 05_…, executar por ordem
-├── src/lusoenergia/        # funções reutilizadas (≥ 3 vezes) pelos notebooks e pelo dashboard
-├── app/                    # dashboard (Streamlit/Plotly)
-├── tests/                  # testes das funções de src/
-├── reports/                # relatório executivo, figura-síntese, figuras
-├── docs/decisoes.md        # decisões tomadas E alternativas rejeitadas
-├── scripts/                # verificação de "Restart & Run All"
-└── prompts/                # prompts de IA generativa usados (ver declaração)
+│   ├── raw/                    # bruto INTOCADO, não versionado (ver data/raw/README.md)
+│   ├── interim/                # intermédios regeneráveis
+│   └── processed/              # tabelas finais regeneráveis
+├── src/lusoenergia/            # funções reutilizadas ≥ 3 vezes (notebook e dashboard)
+├── tests/                      # testes das funções de src/
+├── docs/                       # enunciado e registo de decisões (decisoes.md)
+├── reports/                    # relatório executivo, figura-síntese, figuras
+├── prompts/                    # prompts de IA generativa usados
+└── app/                        # dashboard Streamlit (a criar)
 ```
 
 ## Como reproduzir (Windows / PowerShell)
 
-Requer **Python ≥ 3.11** (usa `hashlib.file_digest`). A partir da raiz do repositório:
+Requer **Python ≥ 3.11**. A partir da raiz do repositório:
 
 ```powershell
-python -m venv .venv; .\.venv\Scripts\Activate.ps1; python -m pip install --upgrade pip; pip install -r requirements.txt; pip install -e .
+python -m venv .venv ; .\.venv\Scripts\Activate.ps1 ; python -m pip install --upgrade pip ; pip install -r requirements.txt ; pip install -e .
 ```
 
 Os dados brutos são descarregados automaticamente na primeira execução (`lusoenergia.carga.descarregar_dados`) para `data/raw/`. Não são versionados; a cópia usada é identificada por SHA-256 (ver `data/raw/README.md`).
 
-Executar por ordem os notebooks em `notebooks/`, ou verificar tudo de uma vez ("Restart & Run All"):
-
-```powershell
-.\scripts\executar_notebooks.ps1
-```
+Abrir `projeto_lusoenergia.ipynb` com o kernel do `.venv` e executar de cima para baixo.
 
 Testes das funções de `src/`:
 
@@ -57,7 +60,13 @@ Testes das funções de `src/`:
 python -m pytest
 ```
 
-Dashboard:
+Verificar "Restart & Run All" sem alterar o notebook (executa uma cópia):
+
+```powershell
+Copy-Item .\projeto_lusoenergia.ipynb .\teste.ipynb ; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 .\teste.ipynb --output teste_executado.ipynb
+```
+
+Dashboard (quando existir):
 
 ```powershell
 streamlit run app/dashboard.py
@@ -65,7 +74,7 @@ streamlit run app/dashboard.py
 
 ### Fixar versões
 
-O `requirements.txt` deve refletir o ambiente que realmente correu o projeto. Depois de instalar o que usam, a partir do ambiente ativo:
+O `requirements.txt` deve refletir o ambiente que realmente correu o projeto. Com o ambiente ativo:
 
 ```powershell
 pip freeze | Select-String -Pattern '^(numpy|pandas|scipy|matplotlib|seaborn|scikit-learn|plotly|streamlit|river|holidays|umap-learn|ipykernel|nbconvert|nbclient|pytest|pyarrow)==' | ForEach-Object { $_.Line } | Set-Content -Path requirements.txt -Encoding ascii
@@ -73,10 +82,10 @@ pip freeze | Select-String -Pattern '^(numpy|pandas|scipy|matplotlib|seaborn|sci
 
 ## Reprodutibilidade
 
-- **Seed única** em `src/lusoenergia/config.py` (`SEED = 110636`); todo o código aleatório (t-SNE, UMAP, ordem de desenho, modelos) usa-a. Nunca escrever o número à mão num notebook.
-- Dados brutos nunca são alterados; qualquer limpeza produz novos objetos e identifica o que foi imputado (máscara).
-- Cada notebook obtém os dados com `lusoenergia.pipeline.preparar_dados()` e corre de forma independente.
-- Teste final antes de cada entrega: **Restart & Run All limpo** (`scripts/executar_notebooks.ps1`).
+- **Seed única** em `src/lusoenergia/config.py` (`SEED`); todo o código aleatório (t-SNE, UMAP, ordem de desenho, modelos) usa-a. Nunca escrever o número à mão no notebook.
+- Dados brutos nunca são alterados; a limpeza produz novos objetos e identifica o que foi imputado (máscara).
+- Teste final antes de cada entrega: **Restart & Run All limpo** (comando acima).
+- Decisões de análise e alternativas rejeitadas: `docs/decisoes.md`.
 
 ## Declaração de utilização de IA generativa
 
