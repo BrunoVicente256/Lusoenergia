@@ -8,6 +8,7 @@ matplotlib
 seaborn
 scikit-learn
 plotly
+nbformat
 streamlit
 river
 holidays
