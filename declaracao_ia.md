@@ -1,0 +1,2 @@
+# Declaração de IA generativa:
+Para a resolução deste trabalho foram usados chatbots para gerar o código com funções ja existentes das respetivas bibliotecas __de acordo com os nossos objetivos__, isto para facilitar trabalho e melhorar a transmissão da nossa compreensão e conhecimento, não tendo de procurar nas respetivas documentações, e, mesmo após o uso neste trabalho, foi adaptado para ficar da forma que queriamos que fosse disposto.
