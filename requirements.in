@@ -17,3 +17,5 @@ ipykernel
 nbconvert
 nbclient
 pytest
+holidays
+python-dateutil<3
