@@ -9,9 +9,11 @@ seaborn
 scikit-learn
 plotly
 nbformat
+ipywidgets
 streamlit
 river
 holidays
+python-dateutil<3
 umap-learn
 ipykernel
 nbconvert
