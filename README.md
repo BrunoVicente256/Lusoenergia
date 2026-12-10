@@ -95,7 +95,7 @@ Copy-Item .\projeto_lusoenergia.ipynb .\teste.ipynb ; jupyter nbconvert --to not
 - **Versões fixas:** `requirements.txt` regista as versões usadas pelo grupo. Para o atualizar, com o ambiente ativo:
 
 ```powershell
-pip freeze | Select-String -Pattern '^(numpy|pandas|scipy|statsmodels|matplotlib|seaborn|scikit-learn|plotly|nbformat|ipywidgets|streamlit|river|holidays|python-dateutil|umap-learn|ipykernel|nbconvert|nbclient|pytest|pyarrow)==' | ForEach-Object { $_.Line } | Set-Content -Path requirements.txt -Encoding ascii
+pip freeze | Select-String -Pattern '^(numpy|pandas|scipy|statsmodels|matplotlib|seaborn|scikit-learn|plotly|nbformat|ipywidgets|streamlit|river|holidays|python-dateutil|ipykernel|nbconvert|nbclient|pytest|pyarrow)==' | ForEach-Object { $_.Line } | Set-Content -Path requirements.txt -Encoding ascii
 ```
 
 ## Declaração de utilização de IA generativa
