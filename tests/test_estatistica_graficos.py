@@ -27,3 +27,23 @@ def test_estacoes_e_tipo_de_dia():
     idx = pd.DatetimeIndex(["2008-08-06", "2008-12-21"])  # quarta, domingo
     assert estacao_do_ano(idx) == ["Verão", "Inverno"]
     assert tipo_de_dia(idx).tolist() == ["Segunda–sexta", "Sábado–domingo"]
+
+
+def test_figura_sintese_com_dados_sinteticos():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from lusoenergia.graficos import figura_sintese
+
+    dias = pd.date_range("2008-07-01", "2008-09-30", freq="D")
+    energia = pd.Series(20.0, index=dias)
+    energia["2008-08-06":"2008-08-30"] = 5.0
+    prev = pd.DataFrame({"data": dias, "metodo": "M", "y_real": energia.to_numpy(),
+                         "y_prev": energia.shift(1).bfill().to_numpy()})
+    blocos = pd.DataFrame({"inicio_bloco": pd.date_range("2008-07-15", "2008-09-16", freq="15min")})
+    blocos["media_kW"] = 1.0
+    blocos["mudanca"] = blocos["inicio_bloco"].isin(pd.to_datetime(
+        ["2008-08-05 22:00", "2008-08-19 12:00", "2008-08-31 15:30"]))
+    fig = figura_sintese(energia, prev, blocos, modelo="M")
+    assert len(fig.axes) >= 3
+    plt.close(fig)

@@ -78,3 +78,12 @@ def agregar_horario(potencia: pd.Series, imputados: pd.Series) -> pd.DataFrame:
     assert horario["n_disponiveis"].sum() == potencia.notna().sum()
     assert horario["n_imputados"].sum() == imputados.sum()
     return horario
+
+
+GRANULARIDADES = {"Horária": "h", "Diária": "D", "Mensal": "MS"}
+
+
+def agregar_temporal(serie: pd.Series, granularidade: str = "Diária") -> pd.DataFrame:
+    """Média por hora, dia ou mês, com o número de minutos disponíveis em cada período."""
+    regra = GRANULARIDADES[granularidade]
+    return serie.resample(regra).agg(media="mean", n_disponiveis="count", n_esperados="size")

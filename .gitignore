@@ -20,3 +20,6 @@ data/processed/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Pasta de cópias de segurança e ficheiros temporários
+Output/

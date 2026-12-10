@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# Soma dos números de aluno do grupo (Bruno Vicente + Rafael Antunes).
+# Soma dos números de aluno de Bruno Vicente e Rafael Antunes. O Lucas Galveias (55053)
+# entrou depois de a análise estar iniciada; por acordo com o docente a seed NÃO foi alterada.
 NUMEROS_ALUNO = (55300, 55336)
 SEED = sum(NUMEROS_ALUNO)  # 110636
 
