@@ -10,7 +10,7 @@ Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artifici
 | Rafael Antunes | 55336 |
 | Lucas Galveias    | 55053 |
 
-**Seed do grupo:** `110636` — soma dos números de aluno de Bruno Vicente (55300) e Rafael Antunes (55336). O Lucas Galveias (55053) entrou no grupo na semana seguinte, quando a análise já estava iniciada; por acordo com o docente, a seed e a janela **não foram alteradas**. *(Guardar a prova desse acordo, por exemplo o email, para a defesa.)*
+**Seed do grupo:** `110636` — soma dos números de aluno de Bruno Vicente (55300) e Rafael Antunes (55336). O Lucas Galveias (55053) entrou no grupo na semana seguinte, quando a análise já estava iniciada; por acordo com o docente, a seed e a janela **não foram alteradas**.
 **Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos.
 
 ## Resumo
@@ -18,7 +18,6 @@ Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artifici
 Pipeline completo sobre o dataset *Individual Household Electric Power Consumption* (UCI): tipagem e qualidade dos dados, compreensão dos padrões de consumo (visualização e PCA/t-SNE), previsão do consumo do dia seguinte com seleção de variáveis sem fuga temporal, e monitorização do fluxo em tempo real (Welford, EWMA, ADWIN). Inclui relatório executivo, pergunta livre e dashboard interativo.
 
 > **Estado atual:** Partes I–IV concluídas no notebook · dashboard criado (`app/dashboard.py`) · relatório executivo, figura-síntese e pergunta livre feitos.
-> *(Atualizar a cada checkpoint.)*
 
 ## Estrutura
 
@@ -38,7 +37,6 @@ Pipeline completo sobre o dataset *Individual Household Electric Power Consumpti
 ├── tests/                      # testes das funções de src/
 ├── docs/                       # enunciado e registo de decisões (decisoes.md)
 ├── reports/                    # relatório executivo, figura-síntese, figuras
-├── prompts/                    # prompts de IA generativa usados
 └── app/                        # dashboard Streamlit (app/dashboard.py)
 ```
 
