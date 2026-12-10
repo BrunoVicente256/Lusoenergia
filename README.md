@@ -44,7 +44,6 @@ Pipeline completo sobre o dataset *Individual Household Electric Power Consumpti
 ├── projeto_lusoenergia.ipynb   # notebook principal (análise e narrativa)
 ├── README.md
 ├── requirements.txt            # versões fixas
-├── requirements.in             # dependências diretas, sem versões
 ├── pyproject.toml              # torna `lusoenergia` importável (pip install -e .)
 ├── app/                        # dashboard Streamlit
 ├── src/lusoenergia/            # funções reutilizadas no notebook, no dashboard e nos testes
