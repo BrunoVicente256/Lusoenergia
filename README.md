@@ -1,92 +1,104 @@
 # LusoEnergia — análise integral de consumo elétrico
 
-Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artificial e Ciência de Dados · UBI · 3.º ano, 1.º semestre
+Projeto Final de **Análise de Dados** · Licenciatura em Inteligência Artificial e Ciência de Dados · Universidade da Beira Interior · 3.º ano, 1.º semestre
 
-## Grupo
+Pipeline completo sobre o dataset *Individual Household Electric Power Consumption* (UCI): qualidade e tipagem dos dados, compreensão dos padrões de consumo, previsão do consumo do dia seguinte e monitorização do fluxo em tempo real. Inclui relatório executivo, pergunta livre e dashboard interativo.
+
+## Equipa
 
 | Nome | N.º de aluno |
 |------|--------------|
 | Bruno Vicente | 55300 |
 | Rafael Antunes | 55336 |
-| Lucas Galveias    | 55053 |
+| Lucas Galveias | 55053 |
 
-**Seed do grupo:** `110636` — soma dos números de aluno de Bruno Vicente (55300) e Rafael Antunes (55336). O Lucas Galveias (55053) entrou no grupo na semana seguinte, quando a análise já estava iniciada; por acordo com o docente, a seed e a janela **não foram alteradas**.
-**Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído) — 18 meses, 547 dias, 787 680 minutos.
+- **Janela de análise:** 01/09/2007 (incluído) a 01/03/2009 (excluído): 18 meses, 547 dias, 787 680 minutos.
+- **Seed do grupo:** `110636`, soma dos números de aluno de Bruno Vicente e Rafael Antunes. O Lucas Galveias entrou no grupo depois de a análise estar iniciada; por acordo com a docente, a seed e a janela não foram alteradas.
 
-## Resumo
+## Entregáveis
 
-Pipeline completo sobre o dataset *Individual Household Electric Power Consumption* (UCI): tipagem e qualidade dos dados, compreensão dos padrões de consumo (visualização e PCA/t-SNE), previsão do consumo do dia seguinte com seleção de variáveis sem fuga temporal, e monitorização do fluxo em tempo real (Welford, EWMA, ADWIN). Inclui relatório executivo, pergunta livre e dashboard interativo.
+| O quê | Onde |
+|---|---|
+| Notebook principal (Partes I a V e pergunta livre) | [`projeto_lusoenergia.ipynb`](projeto_lusoenergia.ipynb) |
+| Relatório executivo (PDF, 3 páginas) | [`reports/relatorio_executivo.pdf`](reports/relatorio_executivo.pdf) |
+| Figura-síntese | [`reports/figures/figura_sintese.png`](reports/figures/figura_sintese.png) |
+| Dashboard interativo (Streamlit) | [`app/dashboard.py`](app/dashboard.py) |
+| Declaração de utilização de IA generativa | [`reports/declaracao_ia.md`](reports/declaracao_ia.md) |
+| Registo de decisões de análise | [`docs/decisoes.md`](docs/decisoes.md) |
 
-> **Estado atual:** Partes I–IV concluídas no notebook · dashboard criado (`app/dashboard.py`) · relatório executivo, figura-síntese e pergunta livre feitos.
+## Conteúdo do projeto
 
-## Estrutura
+| Parte | Tema |
+|---|---|
+| I — Fundação | Tipagem, auditoria de qualidade, tratamento de valores em falta, sumário e outliers. |
+| II — Compreensão | Visualização e diagnóstico, PCA e perfis diários, comparação com t-SNE. |
+| III — Predição | Variáveis sem fuga temporal, seleção comparada (filter, wrapper, embedded) com validação temporal. |
+| IV — Fluxo | Replay do fluxo, estatísticas incrementais (Welford, janela deslizante, EWMA), drift com ADWIN e alarmes por z-score. |
+| V — Comunicar | Relatório executivo e figura-síntese. |
+| Pergunta livre | Existem diferenças persistentes no perfil de potência entre os semestres homólogos de 2007/08 e 2008/09, após controlar o calendário? |
+
+## Estrutura do repositório
 
 ```
 .
-├── projeto_lusoenergia.ipynb   # notebook principal (toda a análise e narrativa)
+├── projeto_lusoenergia.ipynb   # notebook principal (análise e narrativa)
 ├── README.md
-├── requirements.txt            # versões fixas (ver "Fixar versões")
+├── requirements.txt            # versões fixas
 ├── requirements.in             # dependências diretas, sem versões
-├── pyproject.toml              # torna `lusoenergia` importável no notebook
-├── .gitignore
+├── pyproject.toml              # torna `lusoenergia` importável (pip install -e .)
+├── app/                        # dashboard Streamlit
+├── src/lusoenergia/            # funções reutilizadas no notebook, no dashboard e nos testes
+├── tests/                      # testes automáticos (pytest)
 ├── data/
-│   ├── raw/                    # bruto INTOCADO, não versionado (ver data/raw/README.md)
+│   ├── raw/                    # dados brutos, intocados e não versionados (ver data/raw/README.md)
 │   ├── interim/                # intermédios regeneráveis
 │   └── processed/              # tabelas finais regeneráveis
-├── src/lusoenergia/            # funções reutilizadas ≥ 3 vezes (notebook e dashboard)
-├── tests/                      # testes das funções de src/
-├── docs/                       # enunciado e registo de decisões (decisoes.md)
-├── reports/                    # relatório executivo, figura-síntese, figuras
-└── app/                        # dashboard Streamlit (app/dashboard.py)
+├── docs/                       # enunciado e registo de decisões
+└── reports/                    # relatório executivo, figura-síntese e declaração de IA
 ```
 
 ## Como reproduzir (Windows / PowerShell)
 
-Requer **Python ≥ 3.11**. A partir da raiz do repositório:
+Requer **Python 3.11 ou superior** e ligação à internet na primeira execução. A partir da raiz do repositório:
 
 ```powershell
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1 ; python -m pip install --upgrade pip ; pip install -r requirements.txt ; pip install -e .
 ```
 
-Os dados brutos são descarregados automaticamente na primeira execução (`lusoenergia.carga.descarregar_dados`) para `data/raw/`. Não são versionados; a cópia usada é identificada por SHA-256 (ver `data/raw/README.md`).
-
-Abrir `projeto_lusoenergia.ipynb` com o kernel do `.venv` e executar de cima para baixo.
-
-Testes das funções de `src/`:
+1. **Dados.** São descarregados automaticamente na primeira execução (`lusoenergia.carga.descarregar_dados`, cerca de 133 MB) para `data/raw/`. Não são versionados; a cópia usada é identificada por SHA-256 em `data/raw/README.md`.
+2. **Notebook.** Abrir `projeto_lusoenergia.ipynb` com o kernel do `.venv` e executar de cima para baixo (Restart & Run All). A execução completa demora vários minutos.
+3. **Testes.**
 
 ```powershell
 python -m pytest
 ```
 
-Verificar "Restart & Run All" sem alterar o notebook (executa uma cópia):
-
-```powershell
-Copy-Item .\projeto_lusoenergia.ipynb .\teste.ipynb ; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 .\teste.ipynb --output teste_executado.ipynb
-```
-
-Dashboard (4 separadores: visão geral e qualidade, padrões de consumo, previsão, monitorização). Com o `.venv` ativo:
+4. **Dashboard.** Com o `.venv` ativo:
 
 ```powershell
 python -m streamlit run app/dashboard.py
 ```
 
-Na primeira abertura valida os modelos de previsão (cerca de um minuto) e guarda o resultado em `data/processed/validacao_previsao.pkl`; nas seguintes abre logo.
+Na primeira abertura o dashboard valida os modelos de previsão (cerca de um minuto) e guarda o resultado em `data/processed/validacao_previsao.pkl`; nas aberturas seguintes arranca de imediato. Tem quatro separadores: visão geral e qualidade, padrões de consumo, previsão e monitorização.
 
-### Fixar versões
+Para verificar o Restart & Run All sem alterar o notebook, executar uma cópia:
 
-O `requirements.txt` deve refletir o ambiente que realmente correu o projeto. Com o ambiente ativo:
+```powershell
+Copy-Item .\projeto_lusoenergia.ipynb .\teste.ipynb ; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 .\teste.ipynb --output teste_executado.ipynb
+```
+
+## Reprodutibilidade
+
+- **Seed fixa:** `SEED` (`src/lusoenergia/config.py`) é usada em todo o código aleatório (t-SNE, ordem de desenho, amostragens e modelos).
+- **Dados brutos intocados:** a limpeza produz novos objetos e identifica o que foi imputado (máscara).
+- **Sem fuga temporal:** as variáveis de previsão usam apenas informação anterior ao dia previsto, e a validação respeita a ordem temporal (`TimeSeriesSplit`).
+- **Código reutilizável e testado:** a lógica comum vive em `src/lusoenergia/` e é usada no notebook, no dashboard e nos testes.
+- **Versões fixas:** `requirements.txt` regista as versões usadas pelo grupo. Para o atualizar, com o ambiente ativo:
 
 ```powershell
 pip freeze | Select-String -Pattern '^(numpy|pandas|scipy|statsmodels|matplotlib|seaborn|scikit-learn|plotly|nbformat|ipywidgets|streamlit|river|holidays|python-dateutil|umap-learn|ipykernel|nbconvert|nbclient|pytest|pyarrow)==' | ForEach-Object { $_.Line } | Set-Content -Path requirements.txt -Encoding ascii
 ```
 
-## Reprodutibilidade
-
-- **Seed única** em `src/lusoenergia/config.py` (`SEED`); todo o código aleatório (t-SNE, UMAP, ordem de desenho, modelos) usa-a. Nunca escrever o número à mão no notebook.
-- Dados brutos nunca são alterados; a limpeza produz novos objetos e identifica o que foi imputado (máscara).
-- Teste final antes de cada entrega: **Restart & Run All limpo** (comando acima).
-- Decisões de análise e alternativas rejeitadas: `docs/decisoes.md`.
-
 ## Declaração de utilização de IA generativa
 
-Ver `reports/declaracao_ia.md` (onde e para quê foi usada, conforme o enunciado).
+O trabalho foi repartido pelos três elementos e foi usada IA generativa como apoio. Onde e para quê está descrito em [`reports/declaracao_ia.md`](reports/declaracao_ia.md).
