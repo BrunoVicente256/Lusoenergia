@@ -207,8 +207,8 @@ with tab2:
                    "minutos disponíveis). O patamar baixo de agosto de 2008 corresponde a um "
                    "período de muito baixa utilização da habitação (identificado na Parte II).")
 
-    st.subheader("Perfis diários: PCA das 24 médias horárias")
-    sc = pca.scores[["PC1", "PC2"]].copy()
+    st.subheader("Perfis diários: PCA das 24 médias horárias (3D)")
+    sc = pca.scores[["PC1", "PC2", "PC3"]].copy()
     feriados = holidays.country_holidays("FR")
     sc["Data"] = sc.index
     sc["Tipo de dia"] = ["Feriado" if x in feriados else ("Fim de semana" if x.day_of_week >= 5
@@ -222,26 +222,42 @@ with tab2:
                             "Feriado": COR["rosa"]},
             "Estação": {"Inverno": COR["azul"], "Primavera": COR["verde"], "Verão": COR["laranja"],
                         "Outono": COR["vermelho"]}}
-    fig = px.scatter(sc, x="PC1", y="PC2", color=cores_por,
-                     color_discrete_map=mapa.get(cores_por),
-                     category_orders={"Mês": MESES},
-                     hover_data={"Data": "|%d/%m/%Y", "Dia da semana": True, "Tipo de dia": True,
-                                 "PC1": ":.2f", "PC2": ":.2f"},
-                     labels={"PC1": f"PC1 ({v.loc[0, 'variancia_explicada_pct']:.1f}% da variância)",
-                             "PC2": f"PC2 ({v.loc[1, 'variancia_explicada_pct']:.1f}% da variância)"},
-                     title=f"{len(sc)} dias completos · PC1 e PC2 explicam "
-                           f"{v.loc[1, 'variancia_acumulada_pct']:.1f}% da variância")
-    fig.update_traces(marker=dict(size=7, opacity=0.8))
-    st.plotly_chart(estilo(fig, 520), width="stretch")
+    fig = px.scatter_3d(
+        sc,
+        x="PC1",
+        y="PC2",
+        z="PC3",
+        color=cores_por,
+        color_discrete_map=mapa.get(cores_por),
+        category_orders={"Mês": MESES},
+        hover_data={"Data": "|%d/%m/%Y", "Dia da semana": True, "Tipo de dia": True,
+                    "PC1": ":.2f", "PC2": ":.2f", "PC3": ":.2f"},
+        labels={
+            "PC1": f"PC1 ({v.loc[0, 'variancia_explicada_pct']:.1f}%)",
+            "PC2": f"PC2 ({v.loc[1, 'variancia_explicada_pct']:.1f}%)",
+            "PC3": f"PC3 ({v.loc[2, 'variancia_explicada_pct']:.1f}%)",
+        },
+        title=f"{len(sc)} dias completos · PC1, PC2 e PC3 explicam "
+              f"{v.loc[2, 'variancia_acumulada_pct']:.1f}% da variância",
+    )
+    fig.update_traces(marker=dict(size=4.5, opacity=0.85))
+    fig.update_layout(
+        scene=dict(
+            xaxis_title=f"PC1 ({v.loc[0, 'variancia_explicada_pct']:.1f}%)",
+            yaxis_title=f"PC2 ({v.loc[1, 'variancia_explicada_pct']:.1f}%)",
+            zaxis_title=f"PC3 ({v.loc[2, 'variancia_explicada_pct']:.1f}%)",
+        )
+    )
+    st.plotly_chart(estilo(fig, 600), width="stretch")
 
-    st.markdown("**O que significam PC1 e PC2?** Peso de cada hora do dia em cada componente:")
-    ld = pca.loadings[["PC1", "PC2"]].reset_index().rename(columns={"index": "Hora", "hora": "Hora"})
+    st.markdown("**O que significam PC1, PC2 e PC3?** Peso de cada hora do dia em cada componente:")
+    ld = pca.loadings[["PC1", "PC2", "PC3"]].reset_index().rename(columns={"index": "Hora", "hora": "Hora"})
     ld = ld.melt(id_vars=ld.columns[0], var_name="Componente", value_name="Peso")
     ld.columns = ["Hora", "Componente", "Peso"]
     fig = px.line(ld, x="Hora", y="Peso", color="Componente", markers=True,
-                  color_discrete_sequence=[COR["azul"], COR["laranja"]])
+                  color_discrete_sequence=[COR["azul"], COR["laranja"], COR["verde"]])
     fig.update_xaxes(dtick=2, title="Hora do dia")
-    st.plotly_chart(estilo(fig, 300), width="stretch")
+    st.plotly_chart(estilo(fig, 320), width="stretch")
     st.caption("Um peso positivo grande numa hora significa que os dias com PC alto consomem "
                "mais nessa hora que a média; um peso negativo, menos.")
 
